@@ -4,4 +4,25 @@ Rails.application.routes.draw do
     resources :runs do
     end
   end
+
+  namespace :staff do
+    root "top#index"
+
+    resources :runs do
+      resources :cars do
+        resources :seats do
+        end
+      end
+    end
+
+    resources :users do
+      resources :reservations do
+      end
+    end
+
+    resources :reservations do
+      get :confirm, on: :collection
+      get :complete, on: :collection
+    end
+  end
 end
