@@ -1,9 +1,4 @@
 Rails.application.routes.draw do
-  namespace :operator do
-    root "top#index"
-    resources :runs do
-    end
-  end
 
   namespace :staff do
     root "top#index"
@@ -23,6 +18,12 @@ Rails.application.routes.draw do
     resources :reservations do
       get :confirm, on: :collection
       get :complete, on: :collection
+    end
+  end
+
+  namespace :operator do
+    root "top#index"
+    resources :runs do
     end
   end
 end
