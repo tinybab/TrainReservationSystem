@@ -1,0 +1,2 @@
+class ReservationSeatsController < ApplicationController
+end
