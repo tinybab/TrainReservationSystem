@@ -1,7 +1,12 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
-#   Character.create(name: "Luke", movie: movies.first)
+load Rails.root.join("db/seeds/development/stations.rb")
+load Rails.root.join("db/seeds/development/run_types.rb")
+load Rails.root.join("db/seeds/development/sections.rb")
+load Rails.root.join("db/seeds/development/users.rb")
+load Rails.root.join("db/seeds/development/runs.rb")
+load Rails.root.join("db/seeds/development/car_types.rb")
+load Rails.root.join("db/seeds/development/cars.rb")
+load Rails.root.join("db/seeds/development/seats.rb")
+load Rails.root.join("db/seeds/development/reservations.rb")
+load Rails.root.join("db/seeds/development/reservation_seats.rb")
+
+puts "Creating"

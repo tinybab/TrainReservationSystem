@@ -1,0 +1,2 @@
+class ReservationSeat < ApplicationRecord
+end

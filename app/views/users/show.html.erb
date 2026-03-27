@@ -1,0 +1,34 @@
+<h2><%= @user.user_fullname %> 様のマイページ</h2>
+
+<section>
+    <h3>会員情報</h3>
+    <p><strong>ログインID:</strong> <%= @user.login_id %></p>
+    <p><strong>フルネーム:</strong> <%= @user.user_fullname %></p>
+    <p><strong>パスワード:</strong> **********</p>
+
+    <%= link_to "会員情報を変更する。", edit_user_path(@user) %>
+</section>
+
+<h3>予約履歴一覧</h3>
+
+<% if @reservations.any? %>
+  <% @reservations.each do |res| %>
+    <div class="reservation-item" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
+      <p><strong>乗車日:</strong> <%= res.run.run_on.strftime("%Y年%m月%d日") %></p>
+      <p><strong>列車名:</strong> <%= res.run.name %></p>
+      <p><strong>区間:</strong> <%= res.departure_station.station_name %> → <%= res.arrival_station.station_name %></p>
+      <p><strong>席種:</strong> <%= res.reservation_seats.first.seat.car.car_type.name %></p>
+      <%= link_to "予約座席を確認する", reservation_reservation_seats_path(res) %>
+    </div>
+  <% end %>
+<% else %>
+  <p>予約履歴はありません。</p>
+<% end %>
+
+<%= link_to "トップに戻る", root_path %>
+
+<div>
+    <%= button_to "退会する（アカウント削除）", user_path(@user),
+        method: :delete,
+        data: {confirm: "本当に退会しますか？予約情報も削除されます。"} %>
+</div>

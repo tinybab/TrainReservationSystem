@@ -1,0 +1,32 @@
+<%= render "shared/errors", obj: @user %>
+<table class="attr">
+    <tr>
+      <th><%= form.label :login_id, "ログインID" %></th>
+      <td>
+        <span>※英大小文字、数字、特殊文字(@¥&!$_)のみ使用可能（6〜20文字）</span><br>
+        <%= form.text_field :login_id, size: 20 %>
+      </td>
+    </tr>
+    
+    <tr>
+      <th><%= form.label :password, "パスワード" %></th>
+      <td>
+        <span>※英大小文字、数字、特殊文字(@¥&!$)使用必須（6〜20文字）</span><br>
+        <%= form.password_field :password, size: 20, id: "password-field" %>
+
+        <div class="password-toggle-container" style="margin-top: 5px; font-size: 0.9em;">
+          <label>
+            <input type="checkbox" id="password-toggle"> パスワードを表示する
+          </label>
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <th><%= form.label :user_fullname, "氏名" %></th>
+      <td>
+        <span>※20文字以内</span><br>
+        <%= form.text_field :user_fullname, size: 20 %>
+      </td>
+    </tr>
+</table>
