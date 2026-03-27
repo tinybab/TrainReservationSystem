@@ -1,0 +1,38 @@
+<div id="login-container" class="form-wrapper">
+  <h2>ログイン</h2>
+
+  <%= link_to "会員登録はこちら", new_user_path, class: "top-link" %>
+
+  <% if flash.alert %>
+    <p class="alert"><%= flash.alert %></p>
+  <% end %>
+
+  <%= form_tag :login, id: "login-form" do %>
+    <table class="attr">
+      <tr>
+        <th><label>ログインID</label></th>
+        <td>
+          <%= text_field_tag :login_id, params[:login_id] %>
+        </td>
+      </tr>
+      
+      <tr>
+        <th><label>パスワード</label></th>
+        <td>
+          <%= password_field_tag :password, nil, id: "password-field" %>
+          <div class="password-toggle-container">
+            <label>
+              <input type="checkbox" id="password-toggle"> パスワードを表示する
+            </label>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="actions">
+      <%= submit_tag "ログイン" %>
+    </div>
+  <% end %>
+
+  <%= link_to "戻る", root_path, class: "back-link" %>
+</div>
