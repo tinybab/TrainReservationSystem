@@ -11,7 +11,6 @@ class CreateReservations < ActiveRecord::Migration[7.0]
         foreign_key: {to_table: :stations}
       t.string :holder_name, null: true
       t.boolean :is_issued, null: false, default: false
-
       t.timestamps
     end
   end
