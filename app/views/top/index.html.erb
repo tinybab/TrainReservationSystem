@@ -1,0 +1,8 @@
+<h1>新幹線予約TOP</h1>
+
+<h2>新幹線予約 検索</h2>
+
+<%= form_for :search, url: runs_path, method: :get do |form| %>
+    <%= render "shared/search_form", form: form %>
+    <div><%= form.submit "検索する" %></div>
+<% end %>
