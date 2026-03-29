@@ -1,0 +1,46 @@
+<table class="attr">
+    <tr>
+        <th>乗車駅</th>
+        <td>
+            <span class="note">※必須</span><br>
+            <%= select_tag :from_station_id, options_from_collection_for_select(Station.all, :id, :station_name, params[:from_station_id]), include_blank: "選択してください", required: true %>
+        </td>
+    </tr>
+    
+    <tr>
+        <th>降車駅</th>
+        <td>
+            <span class="note">※必須</span><br>
+            <%= select_tag :to_station_id, options_from_collection_for_select(Station.all, :id, :station_name, params[:to_station_id]), include_blank: "選択してください", required: true %>
+        </td>
+    </tr>
+
+    <tr>
+        <th>日付</th>
+        <td>
+            <span class="note">※必須</span><br>
+            <%= date_field_tag :date, 
+                    params[:date] || Date.today, 
+                    required: true, 
+                    min: Date.today,
+                    max: Date.today+14.days %>
+        </td>
+    </tr>
+
+    <tr>
+        <th>時間</th>
+        <td>
+            <span class="note">※出発または到着のどちらかを選択してください</span><br>
+            <label>
+              <%= radio_button_tag :time_type, "departure", params[:time_type] != "arrival" %> 出発：
+              <%= time_field_tag :departure_time, params[:departure_time] %>
+            </label>
+            <br>
+            
+            <label>
+              <%= radio_button_tag :time_type, "arrival", params[:time_type] == "arrival" %> 到着：
+              <%= time_field_tag :arrival_time, params[:arrival_time] %>
+            </label>
+        </td>
+    </tr>
+</table>
