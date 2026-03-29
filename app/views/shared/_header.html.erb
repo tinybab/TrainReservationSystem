@@ -1,0 +1,48 @@
+<nav class="main-navbar">
+  <div class="navbar-logo">
+    <%
+      logo_path = if current_user
+                    case current_user.role
+                    when 1 then staff_root_path
+                    when 2 then operator_root_path
+                    else root_path
+                    end
+                  else
+                    root_path
+                  end
+    %>
+    <%= link_to image_tag("trails_logo_moji.png", size: "120x78", alt: "Train on Rails"), logo_path %>
+  </div>
+
+  <ul class="navbar-links">
+    <% if current_user %>
+      <li class="user-name">
+        <%= current_user.user_fullname %>
+        <% if current_user.role == 0 %>
+          様
+        <% end %>
+      </li>
+
+      <% if current_user.role == 1 %>
+        <li><%= link_to "駅員TOP", staff_root_path %></li>
+      <% elsif current_user.role == 2 %>
+        <li><%= link_to "管理者TOP", operator_root_path %></li>
+      <% end %>
+
+      <% if current_user.role == 0 %>
+        <li><%= link_to "マイページ", user_path(current_user) %></li>
+      <% end %>
+
+      <li>
+        <%= link_to "ログアウト", login_path, 
+            method: :delete, 
+            class: "btn-logout",
+            data: { confirm: "ログアウトしますか？" } %>
+      </li>
+
+    <% else %>
+      <li><%= link_to "ログイン", new_login_path %></li>
+      <li><%= link_to "新規会員登録", new_user_path %></li>
+    <% end %>
+  </ul>
+</nav>

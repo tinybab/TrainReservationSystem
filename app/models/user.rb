@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+    has_secure_password
+    has_many :reservations, dependent: :destroy
     validates :login_id, presence: true,
         length:{ minimum: 6, maximum: 20},
         format: {with: /\A[a-zA-Z@¥&!$_\d]+\z/, allow_blank: true},
