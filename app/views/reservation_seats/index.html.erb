@@ -1,0 +1,68 @@
+<div id="reservation-container" class="form-wrapper">
+  <h2>ご予約座席の一覧</h2>
+
+  <div class="info-box">
+    <p><strong>列車名:</strong> <%= @reservation.run.name %></p>
+    <p><strong>乗車日:</strong> <%= @reservation.run.run_on.strftime("%Y/%m/%d") %></p>
+    <p><strong>区間:</strong> <%= @reservation.departure_station.station_name %> → <%= @reservation.arrival_station.station_name %></p>
+    <p><strong>発券状態:</strong> 
+      <% if @reservation.is_issued %>
+        <span class="status-issued">発券済み</span>
+      <% else %>
+        <span class="status-pending">未発券</span>
+      <% end %>
+    </p>
+  </div>
+
+  <table class="attr">
+    <thead>
+      <tr>
+        <th>号車</th>
+        <th>座席番号</th>
+        <th>席種</th>
+        <th>料金</th> <%# 料金列を追加 %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reservation_seats.each do |rs| %>
+        <tr>
+          <td><%= rs.seat.car.car_number %>号車</td>
+          <td><%= rs.seat.row %><%= rs.seat.column %>番</td>
+          <td><%= rs.seat.car.car_type.name %></td>
+          <%# 一人当たりの料金を表示 %>
+          <td style="text-align: right;">
+            <%= number_to_currency(@price_per_person, unit: "円", precision: 0) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%# 料金の合計エリア %>
+  <div class="summary-box" style="text-align: right; background: #f8f9fa; padding: 15px; border-radius: 4px; border: 1px solid #ddd; margin-top: 10px;">
+    <p style="margin-bottom: 5px;">
+      一人当たりの料金：<%= number_to_currency(@price_per_person, unit: "円", precision: 0) %>
+      <small>(運賃 <%= number_to_currency(@base_fare, unit: "円", precision: 0) %> + 席種 <%= number_to_currency(@extra_fee, unit: "円", precision: 0) %>)</small>
+    </p>
+    <p>合計：<%= @reservation_seats.count %>名様</p>
+    <p style="font-size: 1.2em; font-weight: bold; color: #d93025; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px;">
+      合計金額：<%= number_to_currency(@total_price, unit: "円", precision: 0) %>
+    </p>
+  </div>
+
+  <div class="actions" style="margin-top: 20px;">
+    <% unless @reservation.is_issued %>
+      <%= button_to "この予約を削除する", 
+        reservation_path(@reservation), 
+        method: :delete, 
+        class: "btn-danger",
+        data: { confirm: "この予約が削除されます。よろしいですか？" } %>
+    <% else %>
+      <p style="color: red; font-weight: bold;">※発券済みのため削除はできません。</p>
+    <% end %>
+  </div>
+
+  <div class="footer-links" style="margin-top: 20px;">
+    <%= link_to "マイページに戻る", user_path(current_user), class: "back-link" %>
+  </div>
+</div>

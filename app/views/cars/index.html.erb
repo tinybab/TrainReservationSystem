@@ -1,0 +1,31 @@
+<h2>号車マップ(<%= @run.name %>)</h2>
+
+<%= link_to "他の便を探す",
+  runs_path(from_station_id: @from_station_id,
+    to_station_id: @to_station_id,
+    date: @date,
+    departure_time: @departure_time.presence,
+    arrival_time: @arrival_time.presence,
+    time_type: @time_type,
+    commit: "検索する")
+%>
+
+<div class="gousya-zentai">
+  <% @cars.each do |car| %>
+
+    <% is_selectable = (car.car_type_id == @car_type.id) %>
+
+    <div class="car-item <%= 'disabled' unless is_selectable %>">
+      <h3><%= car.car_number %>号車</h3>
+      <p><%= car.car_type.name %></p>
+
+      <% if is_selectable %>
+        <%= link_to "選択する",
+          run_car_seats_path(@run, car, from_station_id: @from_station_id, to_station_id: @to_station_id),
+          class: "btn-select" %>
+      <% else %>
+        <span class="btn-disabled">選択不可</span>
+      <% end %>
+    </div>
+  <% end %>
+</div>
