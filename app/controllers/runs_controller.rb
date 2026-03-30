@@ -1,48 +1,48 @@
 class RunsController < ApplicationController
-    def index
-        @car_type_ids = CarType.pluck(:name, :id).to_h
+  def index
+    @car_type_ids = CarType.pluck(:name, :id).to_h
 
-        if params[:from_station_id].present? && params[:commit].present?
-            session[:last_search] = params.permit(:from_station_id, :to_station_id, :date, :departure_time, :arrival_time, :time_type).to_h
-        elsif params[:from_station_id].blank? && session[:last_search].present?
-            params.merge!(session[:last_search])
+    if params[:from_station_id].present? && params[:commit].present?
+      session[:last_search] = params.permit(:from_station_id, :to_station_id, :date, :departure_time, :arrival_time, :time_type).to_h
+    elsif params[:from_station_id].blank? && session[:last_search].present?
+      params.merge!(session[:last_search])
+    end
+
+    if params[:from_station_id].present? && params[:to_station_id].present? &&
+       params[:date].present? && (params[:departure_time].present? || params[:arrival_time].present?)
+
+       search_date = Date.parse(params[:date])
+
+       if params[:from_station_id] == params[:to_station_id]
+          flash.now[:alert] = "出発駅と到着駅には異なる駅を選択してください。"
+          @runs_with_times = []
+          render :index and return
         end
 
-        if params[:from_station_id].present? && params[:to_station_id].present? &&
-            params[:date].present? && (params[:departure_time].present? || params[:arrival_time].present?)
+        if Date.parse(params[:date]) >= Date.today + 14.days
+          flash.now[:alert] = "14日先の予約はできません。"
+          @runs_with_times = []
+          render :index and return
+        end
 
-            search_date = Date.parse(params[:date])
-
-            if params[:from_station_id] == params[:to_station_id]
-                flash.now[:alert] = "出発駅と到着駅には異なる駅を選択してください。"
-                @runs_with_times = []
-                render :index and return
+        if search_date == Date.today
+          search_time_str = params[:time_type] == "arrival" ? params[:arrival_time] : params[:departure_time]
+          
+          if search_time_str.present?
+            input_datetime = Time.zone.parse("#{params[:date]} #{search_time_str}")
+            
+            if input_datetime < Time.zone.now
+              flash.now[:alert] = "当日を選択した場合、現在時刻より前の時間は指定できません。"
+              @runs_with_times = []
+              render :index and return
             end
+          end
+        end
 
-            if Date.parse(params[:date]) >= Date.today + 14.days
-                flash.now[:alert] = "14日先の予約はできません。"
-                @runs_with_times = []
-                render :index and return
-            end
+        base_runs = Run.where("run_on >= ?", params[:date]).includes(:run_type, cars: :seats)
+        @runs_with_times = []
 
-            if search_date == Date.today
-                search_time_str = params[:time_type] == "arrival" ? params[:arrival_time] : params[:departure_time]
-                
-                if search_time_str.present?
-                    input_datetime = Time.zone.parse("#{params[:date]} #{search_time_str}")
-                    
-                    if input_datetime < Time.zone.now
-                        flash.now[:alert] = "当日を選択した場合、現在時刻より前の時間は指定できません。"
-                        @runs_with_times = []
-                        render :index and return
-                    end
-                end
-            end
-
-            base_runs = Run.where("run_on >= ?", params[:date]).includes(:run_type, cars: :seats)
-            @runs_with_times = []
-
-            base_runs.each do |run|
+        base_runs.each do |run|
           #上り・下りでの判定(ここの並び替えは時間の計算を正しく行うために！)
           if run.is_up
             sections = Section.where(run_type: run.run_type).order(section_order: :desc)
@@ -132,5 +132,5 @@ class RunsController < ApplicationController
         end
       end
     end
-    end
+  end
 end
