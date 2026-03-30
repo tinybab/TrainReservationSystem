@@ -1,0 +1,75 @@
+<% if alert %>
+  <div class="alert alert-danger" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+    <%= alert %>
+  </div>
+<% end %>
+<div class="car-detail-container">
+  <div class="car-header">
+    <h2><%= @car.car_number %>号車 <span class="car-type-badge"><%= @car.car_type.name %></span></h2>
+    <p class="limit-info">※最大<%= @car.car_type.name == 'ファビュラスルーム' ? 1 : 6 %>席まで選択可能</p>
+
+    <%= link_to "号車を変更する",
+     run_cars_path(@run,
+        from_station_id: @from_station_id,
+        to_station_id: @to_station_id,
+        date: @date,
+        departure_time: @departure_time,
+        arrival_time: @arrival_time,
+        time_type: @time_type,
+        car_type_id: @car.car_type_id) %>
+  </div>
+  
+  <%= form_with url: confirm_run_reservations_path(@run), method: :get, local: true do |f| %>
+    <%= f.hidden_field :from_station_id, value: @from_station_id %>
+    <%= f.hidden_field :to_station_id, value: @to_station_id %>
+    <%= f.hidden_field :car_id, value: @car.id %>
+    
+    <%# 検索条件を隠して確認画面で表示できるように！！ %>
+    <%= f.hidden_field :date, value: @date %>
+    <%= f.hidden_field :departure_time, value: @departure_time %>
+    <%= f.hidden_field :arrival_time, value: @arrival_time %>
+    <%= f.hidden_field :time_type, value: @time_type %>
+
+    <div class="seat-map-wrapper">
+      <div class="train-grid">
+        <% @seat_rows.each do |row_num, seats| %>
+          <div class="seat-row">
+            <div class="row-num-display"><%= row_num %></div>
+
+            <% seats.each do |seat| %>
+              <% is_taken = @taken_seat_ids.include?(seat.id) %>
+
+              <div class="seat-unit">
+                <%= check_box_tag "seat_ids[]", seat.id, false, 
+                    id: "seat_#{seat.id}", 
+                    class: "seat-check #{'js-reserved-input' if is_taken}", 
+                    disabled: is_taken %>
+                <label for="seat_<%= seat.id %>" class="seat-btn <%= 'reserved' if is_taken %>">
+                  <%= is_taken ? "×" : seat.column %>
+                </label>
+              </div>
+
+              <% if seat.column == @aisle_column %>
+                <div class="aisle-gap"></div>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="sticky-action-bar">
+      <% if current_user&.role == 1 %>
+        <div>
+          <p>【駅員操作】予約者名を入力してください</p>
+          <%= text_field_tag :holder_name, nil, required: true %>
+        </div>
+        <br>
+      <% end %>
+      <%= f.submit "選択した座席で予約に進む!!", 
+        class: "btn-reserve-submit", 
+        id: "submit-btn", 
+        disabled: true %>
+    </div>
+  <% end %>
+</div>
