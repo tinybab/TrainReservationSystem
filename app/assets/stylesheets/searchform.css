@@ -1,0 +1,49 @@
+.attr {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.attr th, .attr td {
+  padding: 8px 12px;
+  border: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.attr th {
+  width: 100px;
+  background-color: #f9f9f9;
+  color: #555;
+}
+
+.attr .note {
+  font-size: 0.7rem;
+  color: #e74c3c;
+  display: inline;
+  margin-right: 5px;
+}
+
+.attr select, 
+.attr input[type="date"], 
+.attr input[type="time"] {
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  max-width: 200px;
+}
+
+.attr label {
+  display: inline-flex;
+  margin-right: 15px;
+  font-size: 0.85rem;
+}
+
+.attr input[type="radio"] {
+  width: 14px;
+  height: 14px;
+}
+
+.attr input[type="time"] {
+  min-width: 100px;
+}

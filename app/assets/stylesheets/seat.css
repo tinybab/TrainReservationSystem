@@ -1,0 +1,81 @@
+
+.seat-map-wrapper {
+  background-color: #f8f9fa;
+  padding: 40px 20px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.row-num-display {
+  width: 40px;
+  font-weight: bold;
+  color: #666;
+  text-align: center;
+}
+
+.aisle-gap {
+  width: 50px;
+}
+
+.seat-check {
+  display: none;
+}
+
+.seat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin: 0 4px;
+  background-color: white;
+  border: 2px solid #007bff; /* 青い枠線で「空席」を強調 */
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000000;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative; /* バツ印の配置基準に必要 */
+}
+
+.seat-btn:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+.seat-check:checked + .seat-btn {
+  background-color: #007bff;
+  border-color: #0056b3;
+  color: white;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* 予約されている席のレイアウト　*/
+.seat-btn.reserved {
+  background-color: #e9ecef; /* 少し暗めのグレー */
+  border-color: #dee2e6;
+  color: #adb5bd;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 席の無効化レイアウト　*/
+.seat-check:disabled + .seat-btn:not(.reserved) {
+  background-color: #ffffff;
+  border-color: #eee;
+  border-style: dashed;
+  color: #eee;
+  opacity: 1.0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}

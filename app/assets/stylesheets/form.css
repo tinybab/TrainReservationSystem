@@ -1,0 +1,10 @@
+#login-container .alert {
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #ff4d4f;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
