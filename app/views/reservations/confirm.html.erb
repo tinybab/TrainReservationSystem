@@ -1,0 +1,49 @@
+<h2>予約内容の最終確認</h2>
+
+<div>
+  <p>
+    <strong>ご予約名:</strong> 
+    <% if current_user.role == 0 %>
+      <%= current_user.user_fullname %> 様
+    <% else %>
+      <%= params[:holder_name] %> 様
+    <% end %>
+  </p>
+  <p><strong>乗車日:</strong> <%= @run.run_on.strftime('%Y年%m月%d日') %></p>
+  <p><strong>便名:</strong> <%= @run.name %>（<%= @car.car_number %>号車）</p>
+    
+  <p><strong>区間:</strong> <%= @from_station.station_name %> → <%= @to_station.station_name %></p>
+    
+  <p><strong>座席:</strong>
+    <%= @car.car_type.name %>
+    <% @selected_seats.each do |seat| %>
+      <span class="seat-tag">(<%= seat.row %><%= seat.column %>)</span>
+    <% end %>
+  </p>
+
+  <p><strong>合計数:</strong> <%= @seat_ids.count %> 席</p>
+  <p>
+    <strong>合計金額:</strong> <%= number_to_currency(@total_price, unit: "￥", precision: 0) %>
+    <small>(お一人様あたり <%= number_to_currency(@price_per_person, unit: "￥", precision: 0) %>)</small>
+  </p>
+</div>
+
+<%= form_with model: @reservation, url: run_reservations_path(@run), method: :post, local: true do |yoyaku| %>
+  <% if current_user.role == 0 %>
+    <%= hidden_field_tag :holder_name, current_user.user_fullname %>
+  <% else %>
+    <%= hidden_field_tag :holder_name, params[:holder_name] %>
+  <% end %>
+  <%= yoyaku.hidden_field :from_station_id, value: @from_station.id %>
+  <%= yoyaku.hidden_field :to_station_id, value: @to_station.id %>
+  <%= yoyaku.hidden_field :car_id, value: @car.id %>
+  <% @seat_ids.each do |id| %>
+    <%= hidden_field_tag "seat_ids[]", id %>
+  <% end %>
+
+  <div class="actions">
+    <%= yoyaku.submit "この内容で予約を確定する", class: "btn-primary" %>
+    
+    <%= yoyaku.submit "座席を選び直す", name: 'back', class: "btn-secondary" %>
+  </div>
+<% end %>
