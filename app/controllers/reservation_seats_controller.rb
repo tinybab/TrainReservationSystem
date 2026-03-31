@@ -1,4 +1,5 @@
 class ReservationSeatsController < ApplicationController
+    before_action :authenticate_user!
     def index
         @reservation = current_user.reservations.find(params[:reservation_id])
         @reservation_seats = @reservation.reservation_seats.includes(seat: { car: :car_type })
