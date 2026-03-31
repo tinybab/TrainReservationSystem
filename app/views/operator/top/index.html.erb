@@ -1,0 +1,77 @@
+<h2>運行管理システム - 列車検索結果</h2>
+
+<% if flash[:alert] %>
+  <p class="alert" style="color: red; font-weight: bold;"><%= flash.alert %></p>
+<% end %>
+
+<div class="search-box">
+  <%= form_tag operator_root_path, method: :get do %>
+    <%= render "shared/search_form", date_value: @search_date %>
+    <div class="actions">
+      <%= submit_tag "検索する" %>
+      <%= link_to "当日の表示に戻す", operator_root_path, class: "btn-back" %>
+    </div>
+  <% end %>
+</div>
+
+<hr>
+
+<div class="header-group">
+  <h3 class="display-title"><%= @display_title %></h3>
+  <%= link_to new_operator_run_path, class: "btn-new" do %>
+    <span class="plus-icon">＋</span> 新規便の追加登録
+  <% end %>
+</div>
+
+<% unless flash[:alert] %>
+  <% if @runs_with_times.any? %>
+    <div class="run-results-container">
+      <% @runs_with_times.each do |item| %>
+        <div class="run-card">
+          <div class="card-date-badge">
+            <%= item[:run].run_on.strftime("%Y/%m/%d") %>
+          </div>
+
+          <div class="run-main-info">
+            <div class="run-name-label">
+                <%= item[:run].name %>
+                <small style="font-size: 0.6em; color: #777; margin-left: 5px;">
+                    (<%= item[:run].is_up ? "上り" : "下り" %>)
+                </small>
+            </div>
+            <div class="run-time-display">
+              <span class="time"><%= item[:departure_time].strftime("%H:%M") %></span>
+              <span class="arrow">→</span>
+              <span class="time"><%= item[:arrival_time].strftime("%H:%M") %></span>
+            </div>
+          </div>
+
+          <div class="seat-selection-group">
+            <%= link_to operator_run_path(item[:run], 
+                    date: @search_date, 
+                    from_station_id: params[:from_station_id], 
+                    to_station_id: params[:to_station_id]), 
+                    class: "seat-card standard", style: "width: 150px;" do %>
+              <div class="seat-type-name">運行管理</div>
+              <div class="seat-symbol">詳細</div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @runs_with_times.respond_to?(:current_page) %>
+      <div class="pagination-footer">
+        <div class="page-info">
+          <%= page_entries_info @runs_with_times, entry_name: '運行便' %>
+        </div>
+        <div class="pagination-links">
+          <%= paginate @runs_with_times, params: params.to_unsafe_h %>
+        </div>
+      </div>
+    <% end %>
+
+  <% elsif params[:date].present? %>
+    <p>該当する列車が見つかりませんでした。</p>
+  <% end %>
+<% end %>
