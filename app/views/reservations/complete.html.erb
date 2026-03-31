@@ -1,0 +1,50 @@
+<div class="complete-container">
+  <h2>✅ 予約が完了しました！</h2>
+  <p>ご予約ありがとうございます。当日のご乗車をお待ちしております。</p>
+  
+  <div class="res-details-box">
+    <h3>ご予約内容</h3>
+    
+    <p><strong>予約名:</strong> 
+      <%= @reservation.holder_name.presence || current_user.user_fullname %> 様
+    </p>
+
+    <p><strong>列車:</strong> <%= @run.name %>（<%= @reservation.reservation_seats.first&.seat&.car&.car_number %>号車）</p>
+    
+    <p><strong>乗車日:</strong> <%= @run.run_on.strftime('%Y年%m月%d日') %></p>
+    
+    <p><strong>区間:</strong> 
+      <%= @reservation.departure_station&.station_name %> → <%= @reservation.arrival_station&.station_name %>
+    </p>
+
+    <p><strong>座席詳細:</strong>
+      <%= link_to "予約詳細を見る", reservation_reservation_seats_path(@reservation), class: "btn-sub" %>
+    </p>
+  </div>
+
+  <div class="guidance">
+    <p>※ 予約の確認・キャンセルは<strong><%= link_to "マイページ", user_path(current_user) %></strong>から行えます。</p>
+    <p class="warning-text">（駅窓口での発券後は、マイページからのキャンセルはできません）</p>
+  </div>
+
+
+
+  <div class="actions">
+    <%
+      target_path = if current_user
+                      case current_user.role
+                      when 1 then staff_root_path
+                      else root_path
+                      end
+                    else
+                      root_path
+                    end
+      label = if current_user && current_user.role >= 1
+                "管理メニューへ戻る"
+              else
+                "トップページへ戻る"
+              end
+    %>
+    <%= link_to label, target_path, class: "btn-primary" %>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
     def new
-
+        @user = User.new
     end
 
     def create
@@ -23,17 +23,30 @@ class UsersController < ApplicationController
     end
 
     def show
-
+        @user = current_user
+        @reservations = @user.reservations.includes(:run, :departure_station, :arrival_station).order(created_at: :desc)
     end
 
     def edit
-
+        @user = current_user
     end
 
     def update
+        @user = current_user
 
+        attrs = params.require(:user).permit(:user_fullname, :password, :password_confirmation)
+
+        if @user.update(attrs)
+            redirect_to user_path(@user), notice: "会員情報を更新しました。"
+        else
+            render :edit
+        end
     end
 
     def destroy
+        @user = current_user
+        @user.destroy
+        reset_session
+        redirect_to root_path, notice: "退会手続きが完了しました。"
     end
 end

@@ -1,0 +1,105 @@
+<h2>列車検索結果</h2>
+
+<% if flash[:alert] %>
+  <p class="alert" style="color: red; font-weight: bold;"><%= flash.alert %></p>
+<% end %>
+
+<div class="search-box">
+  <%= form_tag runs_path, method: :get do %>
+    <%= render "shared/search_form" %>
+    <div class="actions">
+      <%= submit_tag "検索する" %>
+      <% back_path = root_path
+        if current_user
+          case current_user.role
+          when 1 then back_path = staff_root_path
+          when 2 then back_path = operator_root_path
+          end
+        end
+      %>
+      <%= link_to "トップに戻る", back_path, class: "btn-back" %>
+    </div>
+  <% end %>
+</div>
+
+<hr>
+
+<% unless flash[:alert] %>
+  <% if @runs_with_times.any? %>
+    <div class="run-results-container">
+      <% @runs_with_times.each do |item| %>
+        <% common_params = {
+          from_station_id: params[:from_station_id],
+          to_station_id: params[:to_station_id],
+          date: params[:date],
+          departure_time: params[:departure_time],
+          arrival_time: params[:arrival_time],
+          time_type: params[:time_type]
+        } %>
+
+        <div class="run-card">
+          <div class="card-date-badge">
+            <%= item[:run].run_on.strftime("%Y/%m/%d") %>
+          </div>
+          <div class="run-main-info">
+            <div class="run-name-label"><%= item[:run].name %></div>
+            <div class="run-time-display">
+              <span class="time"><%= item[:departure_time].strftime("%H:%M") %></span>
+              <span class="arrow">→</span>
+              <span class="time"><%= item[:arrival_time].strftime("%H:%M") %></span>
+              <% if current_user&.role == 1 %>
+                <div class="staff-action-area" style="margin-top: 10px;">
+                  <%= link_to "便の詳細・予約者名簿", 
+                    staff_run_path(item[:run], search_params: params.permit(:from_station_id, :to_station_id, :date, :departure_time, :arrival_time, :time_type).to_h), 
+                    class: "btn-staff-detail" %>
+                </div>
+              <% end %>
+            </div>
+
+          </div>
+
+          <div class="seat-selection-group">
+            <% [
+              { name: "指定席", key: "指定席", class: "standard" },
+              { name: "グリーン", key: "グリーン席", class: "green" },
+              { name: "ファビュラス", key: "ファビュラスルーム", class: "fabulous" }
+            ].each do |type_config| %>
+              <% 
+                type_id = @car_type_ids[type_config[:key]]
+                status = item[:seat_statuses][type_config[:key]]
+              %>
+              
+              <% if status[:symbol] != "×" %>
+                <%= link_to run_cars_path(item[:run], common_params.merge(car_type_id: type_id)), 
+                    class: "seat-card #{type_config[:class]}" do %>
+                  <div class="seat-type-name"><%= type_config[:name] %></div>
+                  <div class="seat-symbol"><%= status[:symbol] %></div>
+                  <% if status[:symbol] == "△" %>
+                    <div class="seat-count">残り<%= status[:count] %></div>
+                  <% end %>
+                <% end %>
+              <% else %>
+                <div class="seat-card disabled">
+                  <div class="seat-type-name"><%= type_config[:name] %></div>
+                  <div class="seat-symbol">×</div>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="pagination-footer">
+      <div class="page-info">
+        <%= page_entries_info @runs_with_times, entry_name: '便' %>
+      </div>
+      <div class="pagination-links">
+        <%= paginate @runs_with_times %>
+      </div>
+    </div>
+    
+  <% elsif params[:commit].present? %>
+    <p>該当する列車が見つかりませんでした。</p>
+  <% end %>
+<% end %>
