@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  
   root "top#index"
 
   resources :runs do
@@ -18,6 +17,14 @@ Rails.application.routes.draw do
     resources :reservations do
     end
   end
+
+  resources :reservations do
+    get "confirm", on: :collection
+    get "complete", on: :collection
+    resources :reservation_seats, only: [:index]
+  end
+
+  resource :login, only: [:new, :create, :destroy]
 
   namespace :staff do
     root "top#index"
