@@ -1,0 +1,100 @@
+.user-list-container {
+  margin-top: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-box-container {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border: 1px solid #e9ecef;
+}
+
+.search-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.search-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  width: 300px;
+}
+
+.btn-search {
+  background-color: #005bac;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-search:hover { background-color: #004a8d; }
+
+.btn-clear {
+  color: #6c757d;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-left: 10px;
+}
+
+.run-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.run-table th {
+  background-color: #f1f3f5;
+  color: #495057;
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 2px solid #dee2e6;
+  font-size: 0.9rem;
+}
+
+.run-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.run-table tbody tr:hover {
+  background-color: #f8fbff;
+}
+
+.run-table td:last-child {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pagination-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.page-info {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
