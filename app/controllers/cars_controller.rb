@@ -1,4 +1,5 @@
 class CarsController < ApplicationController
+    before_action :authenticate_user!, only: [:index]
     def index
         @run = Run.find(params[:run_id])
         @cars = @run.cars.order(:car_number)
