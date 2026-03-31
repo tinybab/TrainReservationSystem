@@ -103,11 +103,21 @@ class ReservationsController < ApplicationController
     end
 
     def complete
-
+        @run = Run.find(params[:run_id])
+        @reservation = Reservation.where(run_id: @run.id).last
     end
 
 
     def destroy
+        @reservation = current_user.reservations.find(params[:id])
 
+        if @reservation.is_issued
+            redirect_to reservation_reservation_seats_path(@reservation), alert: "発券済みの予約は削除できません。"
+            return
+        else
+            @reservation.destroy
+            redirect_to user_path(current_user), notice: "予約を削除しました。"
+            return
+        end
     end
 end
