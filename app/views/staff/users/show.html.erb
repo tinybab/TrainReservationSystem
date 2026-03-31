@@ -1,0 +1,73 @@
+<h2>利用者詳細・予約履歴</h2>
+
+<%= link_to "利用者一覧に戻る", staff_users_path, class: "btn-back" %>
+
+<section>
+    <h3>会員登録情報</h3>
+    <ul>
+        <li><strong>氏名:</strong> <%= @user.user_fullname %> 様</li>
+        <li><strong>ログインID:</strong> <%= @user.login_id %></li>
+        <li>
+            <strong>役割:</strong>
+            <% case @user.role %><% when 0 %>利用者<% when 1 %>駅員<% when 2 %>運行管理者<% end %>
+        </li>
+        <li><strong>アカウント作成日:</strong> <%= @user.created_at.strftime("%Y/%m/%d %H:%M") %></li>
+    </ul>
+</section>
+
+<hr>
+
+<% if @user.role != 2 %>
+    <section class="reservation-section" style="margin-top: 30px;">
+        <h3>予約履歴一覧</h3>
+        <% if @reservations.any? %>
+            <table class="run-table">
+                <thead>
+                    <tr>
+                        <th>予約日</th>
+                        <th>列車</th>
+                        <th>席種</th>
+                        <% if @user.role != 0 %>
+                            <th>予約者名</th>
+                        <% end %>
+                        <th>区間</th>
+                        <th>詳細</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% @reservations.each do |res| %>
+                        <tr>
+                            <td><%= res.created_at.strftime("%m/%d %H:%M") %></td>
+                            <td><%= res.run&.name %></td>
+                            <td><%= @car_types[res.id] %></td>
+                            <% if @user.role != 0 %>
+                                <td><%= res.holder_name.presence %></td>
+                            <% end %>
+                            <td>
+                                <%= res.departure_station&.station_name %> → <%= res.arrival_station&.station_name %>
+                            </td>
+                            <td>
+                                <%= link_to "詳細", staff_reservation_path(res), class: "btn-reserve-small" %>
+                            </td>
+                        </tr>
+                    <% end %>
+                </tbody>
+            </table>
+            
+            <div class="pagination-footer">
+                <div class="page-info">
+                    <%= page_entries_info @reservations, entry_name: '予約' %>
+                </div>
+                <div class="pagination-links">
+                    <%= paginate @reservations %>
+                </div>
+            </div>
+        <% else %>
+            <p>予約履歴はありません。</p>
+        <% end %>
+    </section>
+<% else %>
+    <section style="margin-top: 30px;">
+        <p><em>※運行管理者は予約ができません。</em></p>
+    </section>
+<% end %>

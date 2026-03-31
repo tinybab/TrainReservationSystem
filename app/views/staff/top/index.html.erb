@@ -1,0 +1,21 @@
+<div class="staff-menu-container">
+  <h2 class="staff-menu-title">駅員専用メニュー</h2>
+  
+  <div class="staff-menu-grid">
+    <%= link_to runs_path, class: "staff-menu-card" do %>
+      <div class="card-icon">🚅</div>
+      <div class="card-content">
+        <span class="card-title">新幹線（便）一覧・管理</span>
+        <span class="card-description">運行ダイヤの確認・登録・編集を行います。</span>
+      </div>
+    <% end %>
+
+    <%= link_to staff_users_path, class: "staff-menu-card" do %>
+      <div class="card-icon">👥</div>
+      <div class="card-content">
+        <span class="card-title">利用者一覧</span>
+        <span class="card-description">会員情報の照会・管理を行います。</span>
+      </div>
+    <% end %>
+  </div>
+</div>

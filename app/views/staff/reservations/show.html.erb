@@ -1,0 +1,100 @@
+<div class="page-header">
+  <h2>予約詳細</h2>
+  <div class="back-links">
+    <% if params[:search_params].present? %>
+        <%= link_to staff_run_path(@reservation.run_id, search_params: params[:search_params].to_unsafe_h), class: "btn-back" do %>
+          <span class="arrow">←</span> 運行詳細に戻る
+        <% end %>
+    <% end %>
+    <%= link_to staff_user_path(@reservation.user_id), class: "btn-back" do %>
+      <span class="arrow">←</span> 利用者詳細に戻る
+    <% end %>
+  </div>
+</div>
+
+<div class="reservation-detail-container">
+  <section class="info-card main-info">
+    <h3>予約基本情報</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <label>予約日時</label>
+        <p><%= @reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+      </div>
+      <div class="info-item">
+        <label>乗車列車</label>
+        <p><%= @reservation.run&.name %></p>
+      </div>
+      <div class="info-item">
+        <label>区間</label>
+        <p><%= @reservation.departure_station&.station_name %> <span class="arrow">→</span> <%= @reservation.arrival_station&.station_name %></p>
+      </div>
+      <div class="info-item status-item">
+        <label>状態</label>
+        <p>
+          <span class="status-badge <%= @reservation.is_issued ? 'issued' : 'pending' %>">
+            <%= @reservation.is_issued ? "発券済み" : "未発券" %>
+          </span>
+        </p>
+      </div>
+      
+      <div class="info-item price-item">
+        <label>合計料金</label>
+        <div class="price-display-wrapper">
+          <p class="total-price">
+            <%= number_to_currency(@total_price, unit: "円", precision: 0) %>
+          </p>
+          <p class="price-sub-info">
+            (内訳: 1名につき <%= number_to_currency(@price_per_person, unit: "円", precision: 0) %> × <%= @reservation_seats.count %>名)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card seat-info">
+    <h3>予約座席</h3>
+    <div class="seat-type-label">
+      席種：<strong><%= @reservation.reservation_seats.first&.seat&.car&.car_type&.name %></strong>
+    </div>
+    
+    <% if @reservation_seats.any? %>
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>号車</th>
+            <th>座席番号</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @reservation_seats.each do |res_seat| %>
+            <tr>
+              <td><%= res_seat.seat.car.car_number %>号車</td>
+              <td><strong><%= res_seat.seat.row %><%= res_seat.seat.column %></strong> 席</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="no-data">座席情報が見つかりません。</p>
+    <% end %>
+  </section>
+</div>
+
+<div class="action-footer">
+    <% unless @reservation.is_issued %>
+        <%= button_to "発券する", staff_reservation_path(@reservation), 
+            method: :patch, 
+            params: { is_issued: true }, 
+            class: "btn-issue", 
+            data: { confirm: "発券処理を行います。よろしいですか？" } %>
+        
+        <%= button_to "予約を削除する", staff_reservation_path(@reservation), 
+            method: :delete, 
+            class: "btn-delete", 
+            data: { confirm: "この予約を完全に削除します。よろしいですか？" } %>
+    <% else %>
+        <div class="issued-notice">
+          この予約は発券済みです
+        </div>
+    <% end %>
+</div>

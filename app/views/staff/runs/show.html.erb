@@ -1,0 +1,81 @@
+<div class="staff-container">
+    <div class="staff-actions" style="margin-bottom: 20px;">
+        <%= link_to "便の一覧に戻る", runs_path(params[:search_params]&.to_unsafe_h), class: "btn-back" %>
+    </div> 
+    <h2>便詳細: <%= @run.name %>（<%= @run.run_on.strftime("%Y/%m/%d") %>）</h2>
+    <hr>
+    <div class="staff-reservation-actions">
+        <h3>新規予約</h3>
+        <p>※予約する座席タイプを選択してください</p>
+    
+        <div class="seat-selection-group">
+            <% [
+            { name: "指定席", key: "指定席", class: "standard" },
+            { name: "グリーン", key: "グリーン席", class: "green" },
+            { name: "ファビュラス", key: "ファビュラスルーム", class: "fabulous" }
+            ].each do |type_config| %>
+                <% 
+                    car_type = CarType.find_by(name: type_config[:key])
+                    if car_type
+                    status = @run.seat_status_for(car_type.id)
+                    symbol = status[:symbol]
+                    available_count = status[:count]
+                %>
+                    
+                    <% if symbol != "×" %>
+                        <%= link_to run_cars_path(@run, 
+                                car_type_id: car_type.id,
+                                from_station_id: @from_station_id,
+                                to_station_id: @to_station_id,
+                                date: @date || @run.run_on
+                            ), 
+                            class: "seat-card #{type_config[:class]}" do %>
+                            <div class="seat-type-name"><%= type_config[:name] %></div>
+                            <div class="seat-symbol"><%= symbol %></div>
+                            <% if symbol == "△" %>
+                                <div class="seat-count">残り<%= available_count %></div>
+                            <% end %>
+                        <% end %>
+                    <% else %>
+                        <div class="seat-card disabled">
+                            <div class="seat-type-name"><%= type_config[:name] %></div>
+                            <div class="seat-symbol">×</div>
+                        </div>
+                    <% end %>
+                <% end %>
+            <% end %>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="manifest-section">
+        <h3>予約者一覧</h3>
+        <table class="run-table">
+            <thead>
+                <tr>
+                <th>予約日時</th>
+                <th>予約者名</th>
+                <th>ログインID</th>
+                <th>詳細</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @reservations.each do |res| %>
+                    <tr>
+                        <td><%= res.created_at.strftime("%m/%d %H:%M") %></td>
+                        <td>
+                            <strong><%= res.holder_name.presence || res.user.user_fullname %></strong>
+                        </td>
+                        <td><%= res.user.login_id %></td>
+                        <td><%= link_to "詳細", staff_reservation_path(res, search_params: params[:search_params]), class: "btn-small" %></td>
+                    </tr>
+                <% end %>
+            </tbody>
+        </table>
+        
+        <% if @reservations.empty? %>
+            <p>この便の予約はありません。</p>
+        <% end %>
+    </div>
+</div>

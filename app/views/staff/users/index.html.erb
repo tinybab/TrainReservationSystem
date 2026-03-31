@@ -1,0 +1,57 @@
+<h2>利用者一覧</h2>
+
+<div class="search-box">
+  <%= form_tag staff_users_path, method: :get do %>
+    <div class="field">
+      <%= label_tag :q, "ログインID または 氏名" %>
+      <%= text_field_tag :q, params[:q], placeholder: "検索キーワードを入力" %>
+    </div>
+    <div class="actions">
+      <%= submit_tag "検索する" %>
+      <%= link_to "クリア", staff_users_path, class: "btn-back" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="user-list-container">
+  <% if @users.any? %>
+    <table class="run-table">
+      <thead>
+        <tr>
+          <th>ログインID</th>
+          <th>氏名</th>
+          <th>役割</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td><strong><%= user.login_id %></strong></td>
+            <td><%= link_to user.user_fullname, staff_user_path(user) %></td>
+            <td>
+            <% case user.role %>
+            <% when 0 %>
+                利用者
+            <% when 1 %>
+                駅員
+            <% when 2 %>
+                運行管理者
+            <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <div class="pagination-footer">
+      <div class="page-info">
+        <%= page_entries_info @users, entry_name: '利用者' %>
+      </div>
+      <div class="pagination-links">
+        <%= paginate @users %>
+      </div>
+    </div>
+  <% else %>
+    <p>該当する利用者は見つかりませんでした。</p>
+  <% end %>
+</div>
