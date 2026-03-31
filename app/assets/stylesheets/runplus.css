@@ -1,0 +1,41 @@
+.header-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.display-title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.btn-new {
+  display: inline-flex;
+  align-items: center;
+  background-color: #28a745;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2);
+}
+
+.btn-new:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+  text-decoration: none;
+  color: #fff;
+}
+
+.plus-icon {
+  margin-right: 6px;
+  font-size: 1.2rem;
+}

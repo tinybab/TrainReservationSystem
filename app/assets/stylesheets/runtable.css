@@ -1,0 +1,108 @@
+.run-results-container {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.run-card {
+    position: relative;
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    padding: 30px 20px 20px 20px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card-date-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #6c757d;
+    color: white;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 12px 0 12px 0;
+}
+
+.run-main-info {
+    flex: 0 0 250px;
+}
+
+.run-name-label {
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.run-time-display {
+    font-size: 1.0rem;
+    font-weight: 800;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.seat-selection-group {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.seat-card {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.seat-card:hover:not(.disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.seat-type-name {
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.seat-symbol {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.seat-card.standard { background-color: #eef5ff; color: #0066ff; } /* 薄い青 */
+.seat-card.green { background-color: #f0f9f0; color: #28a745; }    /* 薄い緑 */
+.seat-card.fabulous { background-color: #fff0f5; color: #d63384; } /* 薄いピンク */
+
+.seat-card.disabled {
+  background-color: #f0f0f0;
+  color: #ccc;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pagination-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.staff-reservation-actions .seat-selection-group {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+}

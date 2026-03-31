@@ -1,0 +1,89 @@
+.page-actions {
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  text-decoration: none;
+  color: #666;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.btn-back:hover {
+  color: #005bac;
+}
+
+.btn-back .arrow {
+  margin-right: 5px;
+}
+
+.detail-header {
+  margin-bottom: 25px;
+}
+
+.detail-title {
+  font-size: 1.8rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.detail-title .label {
+  font-size: 0.9rem;
+  background: #005bac;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.run-info-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.info-item label {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+.badge.up { background: #e3f2fd; color: #1976d2; }
+.badge.down { background: #fff3e0; color: #f57c00; }
+
+.info-item .to {
+  color: #ccc;
+  margin: 0 5px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 40px 0;
+}
